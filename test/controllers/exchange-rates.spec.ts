@@ -47,8 +47,8 @@ describe('exchange rate controller', () => {
       // mock a passing swing v1
       const swingV1Mock = jest.spyOn(swingCentralV1ApiRequest, 'getRates');
       swingV1Mock.mockReturnValue(Promise.resolve({
-        base: from,
-        target: to,
+        from,
+        to,
         // tslint:disable-next-line:insecure-random
         rate: Math.random(),
         timestamp: Date.now()
@@ -69,7 +69,7 @@ describe('exchange rate controller', () => {
       swingV1Mock.mockRestore();
       swingV2Mock.mockRestore();
     });
-    it('Tries swing central v1 after swing central v1', async () => {
+    it('Tries swing central v2 after swing central v1', async () => {
       // mock a failing federal institute
       const federalInstituteMock = jest.spyOn(federalInstituteApiRequest, 'getRates');
       federalInstituteMock.mockReturnValue(Promise.resolve(undefined));
@@ -81,8 +81,8 @@ describe('exchange rate controller', () => {
       // mock a passing swing v2
       const swingV2Mock = jest.spyOn(swingCentralV2ApiRequest, 'getRates');
       swingV2Mock.mockReturnValue(Promise.resolve(Promise.resolve({
-        base: from,
-        target: to,
+        from,
+        to,
         // tslint:disable-next-line:insecure-random
         rate: Math.random(),
         timestamp: Date.now()
